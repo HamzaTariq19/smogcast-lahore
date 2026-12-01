@@ -1,0 +1,38 @@
+{
+  "downloaded_utc": "2026-12-01T12:30:00+00:00",
+  "location": {
+    "city": "Lahore, Pakistan",
+    "lat": 31.5497,
+    "lon": 74.3436
+  },
+  "period": [
+    "2022-08-01",
+    "2026-11-30"
+  ],
+  "sources": {
+    "air_quality": {
+      "file": "air_quality_hourly.csv",
+      "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=31.5497&longitude=74.3436&hourly=pm2_5,pm10,carbon_monoxide,nitrogen_dioxide,sulphur_dioxide,ozone,dust,aerosol_optical_depth&start_date=2022-08-01&end_date=2026-11-30&timezone=Asia%2FKarachi",
+      "provider": "Open-Meteo Air Quality API (CAMS global)",
+      "rows": 37992
+    },
+    "weather": {
+      "file": "weather_hourly.csv",
+      "urls": [
+        "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M,RH2M,T2MDEW,PRECTOTCORR,PS,WS10M,WD10M&community=RE&longitude=74.3436&latitude=31.5497&start=20220801&end=20221231&format=JSON&time-standard=LST",
+        "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M,RH2M,T2MDEW,PRECTOTCORR,PS,WS10M,WD10M&community=RE&longitude=74.3436&latitude=31.5497&start=20230101&end=20231231&format=JSON&time-standard=LST",
+        "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M,RH2M,T2MDEW,PRECTOTCORR,PS,WS10M,WD10M&community=RE&longitude=74.3436&latitude=31.5497&start=20240101&end=20241231&format=JSON&time-standard=LST",
+        "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M,RH2M,T2MDEW,PRECTOTCORR,PS,WS10M,WD10M&community=RE&longitude=74.3436&latitude=31.5497&start=20250101&end=20251231&format=JSON&time-standard=LST",
+        "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M,RH2M,T2MDEW,PRECTOTCORR,PS,WS10M,WD10M&community=RE&longitude=74.3436&latitude=31.5497&start=20260101&end=20261130&format=JSON&time-standard=LST"
+      ],
+      "provider": "NASA POWER hourly (MERRA-2)",
+      "rows": 37992
+    },
+    "station": {
+      "file": "lahore_airport_station_hourly.csv",
+      "url": "https://bulk.meteostat.net/v2/hourly/41640.csv.gz",
+      "provider": "Meteostat bulk hourly, WMO 41640 Lahore Airport",
+      "rows": 28119
+    }
+  }
+}
