@@ -85,7 +85,7 @@ by a rule and set to missing.
 ## Quick start
 
 ```bash
-git clone https://github.com/salmanak20/smogcast-lahore.git
+git clone https://github.com/HamzaTariq19/smogcast-lahore.git
 cd smogcast-lahore
 python -m venv .venv && source .venv/bin/activate        # Windows PowerShell: .\.venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
@@ -143,4 +143,4 @@ information. Weather data: NASA POWER project (NASA Langley Research Center). St
 
 ## Author
 
-M. Salman Akbar (SAP 53002), BSAI, Riphah International University · Course instructor: Anees Tariq
+Hamza Tariq · BSAI, Riphah International University · Course instructor: Anees Tariq
