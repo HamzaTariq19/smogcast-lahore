@@ -1,0 +1,5 @@
+feature_set,n_features,cv_MAE
+pollution history only,9,10.548413436182479
++ weather today,22,10.770928453874552
++ calendar,25,10.718630457505938
+all features (+ other pollutants),30,10.684424792072413

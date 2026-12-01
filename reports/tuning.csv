@@ -1,0 +1,5 @@
+model,default_cv_MAE,tuned_cv_MAE,best_params
+Ridge regression,12.228643281706258,11.883023886229436,{'alpha': 100.0}
+Random forest,10.784024808070962,10.68442479207241,"{'max_features': 0.5, 'min_samples_leaf': 10}"
+Gradient boosting,11.793457418198852,11.217109406886514,"{'learning_rate': 0.03, 'max_leaf_nodes': 7}"
+Neural network (MLP),16.993825429115336,16.933972185253122,"{'alpha': 0.001, 'hidden_layer_sizes': (64, 32)}"

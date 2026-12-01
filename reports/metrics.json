@@ -1,0 +1,562 @@
+{
+  "environment": {
+    "python": "3.13.18",
+    "scikit_learn": "1.9.1",
+    "quick": false
+  },
+  "data": {
+    "air_quality": {
+      "file": "air_quality_hourly.csv",
+      "hours": 37992,
+      "duplicate_hours_removed": 0,
+      "first": "2022-08-01 00:00:00",
+      "last": "2026-11-30 23:00:00",
+      "pm25_out_of_range_set_missing": 0,
+      "emission_dropout_hours_set_missing": 60,
+      "emission_dropout_period": [
+        "2022-12-13 17:00:00",
+        "2022-12-16 04:00:00"
+      ],
+      "pm25_missing_hours": 137
+    },
+    "weather": {
+      "file": "weather_hourly.csv",
+      "hours": 37992,
+      "duplicate_hours_removed": 0,
+      "first": "2022-08-01 00:00:00",
+      "last": "2026-11-30 23:00:00",
+      "temp_out_of_range_set_missing": 0,
+      "missing_hours": 48
+    },
+    "days": 1583,
+    "days_missing_pm25": 6,
+    "days_missing_weather": 2
+  },
+  "weather_crosscheck": {
+    "Temperature (\u00b0C)": {
+      "days": 1171,
+      "correlation": 0.9747,
+      "bias_power_minus_station": -0.0654,
+      "mae": 1.3854
+    },
+    "Relative humidity (%)": {
+      "days": 1171,
+      "correlation": 0.7411,
+      "bias_power_minus_station": -9.847,
+      "mae": 12.534
+    },
+    "Dew point (\u00b0C)": {
+      "days": 1171,
+      "correlation": 0.9627,
+      "bias_power_minus_station": -3.6317,
+      "mae": 3.8594
+    },
+    "Wind speed (m/s)": {
+      "days": 1171,
+      "correlation": 0.5941,
+      "bias_power_minus_station": 1.6303,
+      "mae": 1.6326
+    }
+  },
+  "eda": {
+    "pm25_daily": {
+      "count": 1577.0,
+      "mean": 70.9241,
+      "std": 42.5136,
+      "min": 12.2542,
+      "25%": 41.2958,
+      "50%": 57.3667,
+      "75%": 84.8042,
+      "max": 279.725
+    },
+    "monthly_mean": {
+      "1": 140.136,
+      "2": 72.839,
+      "3": 47.7182,
+      "4": 35.5022,
+      "5": 45.7992,
+      "6": 50.7694,
+      "7": 55.2818,
+      "8": 49.6174,
+      "9": 53.7354,
+      "10": 73.2894,
+      "11": 106.1979,
+      "12": 120.2007
+    },
+    "seasons": {
+      "2022/23": {
+        "days": 120,
+        "mean": 118.0344,
+        "max": 226.1125,
+        "very_unhealthy_or_worse_days": 40,
+        "hazardous_days": 2
+      },
+      "2023/24": {
+        "days": 123,
+        "mean": 100.5845,
+        "max": 197.6083,
+        "very_unhealthy_or_worse_days": 35,
+        "hazardous_days": 0
+      },
+      "2024/25": {
+        "days": 123,
+        "mean": 108.9749,
+        "max": 279.725,
+        "very_unhealthy_or_worse_days": 40,
+        "hazardous_days": 3
+      },
+      "2025/26": {
+        "days": 123,
+        "mean": 110.9057,
+        "max": 253.65,
+        "very_unhealthy_or_worse_days": 42,
+        "hazardous_days": 2
+      },
+      "2026/27": {
+        "days": 61,
+        "mean": 92.2844,
+        "max": 208.4292,
+        "very_unhealthy_or_worse_days": 13,
+        "hazardous_days": 0
+      }
+    },
+    "autocorrelation_lag1": 0.8905,
+    "autocorrelation_lag7": 0.6139,
+    "corr_next_day": {
+      "temp_c": -0.5535,
+      "temp_min_c": -0.5389,
+      "temp_max_c": -0.5299,
+      "dew_point_c": -0.469,
+      "ozone": -0.3486,
+      "wind_speed_ms": -0.3169,
+      "night_wind_ms": -0.2621,
+      "wind_u": -0.1757,
+      "dust": -0.1445,
+      "rel_humidity": -0.1365,
+      "precip_mm": -0.0281,
+      "wind_v": 0.1234,
+      "aerosol_optical_depth": 0.1264,
+      "temp_range_c": 0.1338,
+      "pressure_kpa": 0.5377,
+      "pm10": 0.6741,
+      "nitrogen_dioxide": 0.6852,
+      "sulphur_dioxide": 0.737,
+      "carbon_monoxide": 0.7703,
+      "pm2_5": 0.8905
+    },
+    "share_days_by_category": {
+      "Unhealthy": 0.4134,
+      "Unhealthy for Sensitive Groups": 0.319,
+      "Moderate": 0.1541,
+      "Very Unhealthy": 0.1091,
+      "Hazardous": 0.0044
+    }
+  },
+  "split": {
+    "train": [
+      "2022-08-10",
+      "2025-07-31"
+    ],
+    "test": [
+      "2025-08-01",
+      "2026-11-28"
+    ],
+    "train_days": 1077,
+    "test_days": 485,
+    "features": 30,
+    "train_alert_days": 116,
+    "test_alert_days": 56
+  },
+  "validation": {
+    "cv": {
+      "Persistence (baseline)": {
+        "cv_MAE": 12.2178,
+        "cv_MAE_std": 2.8124
+      },
+      "Seasonal average (baseline)": {
+        "cv_MAE": 21.1716,
+        "cv_MAE_std": 3.2777
+      },
+      "Ridge regression": {
+        "cv_MAE": 11.883,
+        "cv_MAE_std": 0.5794
+      },
+      "Random forest": {
+        "cv_MAE": 10.6844,
+        "cv_MAE_std": 1.3263
+      },
+      "Gradient boosting": {
+        "cv_MAE": 11.2171,
+        "cv_MAE_std": 0.842
+      },
+      "Neural network (MLP)": {
+        "cv_MAE": 16.934,
+        "cv_MAE_std": 6.6758
+      },
+      "Ensemble (ridge + boosting)": {
+        "cv_MAE": 10.9517,
+        "cv_MAE_std": 0.852
+      }
+    },
+    "tuning": {
+      "Ridge regression": {
+        "default_cv_MAE": 12.2286,
+        "tuned_cv_MAE": 11.883,
+        "best_params": "{'alpha': 100.0}"
+      },
+      "Random forest": {
+        "default_cv_MAE": 10.784,
+        "tuned_cv_MAE": 10.6844,
+        "best_params": "{'max_features': 0.5, 'min_samples_leaf': 10}"
+      },
+      "Gradient boosting": {
+        "default_cv_MAE": 11.7935,
+        "tuned_cv_MAE": 11.2171,
+        "best_params": "{'learning_rate': 0.03, 'max_leaf_nodes': 7}"
+      },
+      "Neural network (MLP)": {
+        "default_cv_MAE": 16.9938,
+        "tuned_cv_MAE": 16.934,
+        "best_params": "{'alpha': 0.001, 'hidden_layer_sizes': (64, 32)}"
+      }
+    },
+    "selected_model": "Random forest",
+    "selection_reason": "best validation MAE 10.68 \u00b5g/m\u00b3 (Random forest); 1 model(s) within 2% of it; 'Random forest' is the simplest of those."
+  },
+  "feature_ablation": {
+    "pollution history only": {
+      "n_features": 9,
+      "cv_MAE": 10.5484
+    },
+    "+ weather today": {
+      "n_features": 22,
+      "cv_MAE": 10.7709
+    },
+    "+ calendar": {
+      "n_features": 25,
+      "cv_MAE": 10.7186
+    },
+    "all features (+ other pollutants)": {
+      "n_features": 30,
+      "cv_MAE": 10.6844
+    }
+  },
+  "test": {
+    "Persistence (baseline)": {
+      "MAE": 13.9361,
+      "RMSE": 19.9154,
+      "R2": 0.7733,
+      "bias": -0.3011,
+      "skill_vs_persistence": 0.0,
+      "category_accuracy": 0.6845,
+      "category_within_one": 0.9897,
+      "fit_seconds": 0.0005
+    },
+    "Seasonal average (baseline)": {
+      "MAE": 19.86,
+      "RMSE": 26.7807,
+      "R2": 0.59,
+      "bias": -2.2236,
+      "skill_vs_persistence": -0.4251,
+      "category_accuracy": 0.4928,
+      "category_within_one": 0.9732,
+      "fit_seconds": 0.0018
+    },
+    "Ridge regression": {
+      "MAE": 11.7244,
+      "RMSE": 21.9987,
+      "R2": 0.7233,
+      "bias": -0.9929,
+      "skill_vs_persistence": 0.1587,
+      "category_accuracy": 0.7711,
+      "category_within_one": 0.9938,
+      "fit_seconds": 0.0043
+    },
+    "Random forest": {
+      "MAE": 11.016,
+      "RMSE": 15.522,
+      "R2": 0.8623,
+      "bias": -1.3473,
+      "skill_vs_persistence": 0.2095,
+      "category_accuracy": 0.7588,
+      "category_within_one": 0.9959,
+      "fit_seconds": 0.6779
+    },
+    "Gradient boosting": {
+      "MAE": 11.0796,
+      "RMSE": 15.8609,
+      "R2": 0.8562,
+      "bias": -1.6003,
+      "skill_vs_persistence": 0.205,
+      "category_accuracy": 0.7608,
+      "category_within_one": 0.9959,
+      "fit_seconds": 0.2222
+    },
+    "Neural network (MLP)": {
+      "MAE": 14.8041,
+      "RMSE": 58.8964,
+      "R2": -0.983,
+      "bias": -1.2647,
+      "skill_vs_persistence": -0.0623,
+      "category_accuracy": 0.7113,
+      "category_within_one": 0.9876,
+      "fit_seconds": 0.5527
+    },
+    "Ensemble (ridge + boosting)": {
+      "MAE": 11.1978,
+      "RMSE": 17.5211,
+      "R2": 0.8245,
+      "bias": -1.2966,
+      "skill_vs_persistence": 0.1965,
+      "category_accuracy": 0.7711,
+      "category_within_one": 0.9938,
+      "fit_seconds": 0.2149
+    }
+  },
+  "test_smog_season": {
+    "Persistence (baseline)": {
+      "MAE": 18.9613,
+      "RMSE": 25.6532,
+      "R2": 0.7048,
+      "bias": -1.3714,
+      "skill_vs_persistence": 0.0,
+      "category_accuracy": 0.712,
+      "category_within_one": 0.9946
+    },
+    "Seasonal average (baseline)": {
+      "MAE": 27.638,
+      "RMSE": 36.2093,
+      "R2": 0.4118,
+      "bias": -3.2254,
+      "skill_vs_persistence": -0.4576,
+      "category_accuracy": 0.625,
+      "category_within_one": 0.9783
+    },
+    "Ridge regression": {
+      "MAE": 14.7573,
+      "RMSE": 19.6786,
+      "R2": 0.8263,
+      "bias": -2.7562,
+      "skill_vs_persistence": 0.2217,
+      "category_accuracy": 0.8152,
+      "category_within_one": 1.0
+    },
+    "Random forest": {
+      "MAE": 14.9881,
+      "RMSE": 19.6103,
+      "R2": 0.8275,
+      "bias": -3.6694,
+      "skill_vs_persistence": 0.2095,
+      "category_accuracy": 0.7989,
+      "category_within_one": 1.0
+    },
+    "Gradient boosting": {
+      "MAE": 15.0136,
+      "RMSE": 20.1171,
+      "R2": 0.8184,
+      "bias": -3.5604,
+      "skill_vs_persistence": 0.2082,
+      "category_accuracy": 0.7772,
+      "category_within_one": 1.0
+    },
+    "Neural network (MLP)": {
+      "MAE": 14.9634,
+      "RMSE": 19.5884,
+      "R2": 0.8279,
+      "bias": -5.3137,
+      "skill_vs_persistence": 0.2108,
+      "category_accuracy": 0.7935,
+      "category_within_one": 1.0
+    },
+    "Ensemble (ridge + boosting)": {
+      "MAE": 14.6001,
+      "RMSE": 19.4304,
+      "R2": 0.8306,
+      "bias": -3.1583,
+      "skill_vs_persistence": 0.23,
+      "category_accuracy": 0.788,
+      "category_within_one": 1.0
+    }
+  },
+  "weather_forecast_value": {
+    "Random forest": {
+      "MAE_today_only": 11.0247,
+      "MAE_with_perfect_tomorrow_weather": 10.3746
+    },
+    "Gradient boosting": {
+      "MAE_today_only": 11.1021,
+      "MAE_with_perfect_tomorrow_weather": 10.0882
+    }
+  },
+  "alerts": {
+    "threshold_pm25": 125.5,
+    "recall_target": 0.85,
+    "calibrated_trigger_pm25": 120.5,
+    "model_at_calibrated_trigger": {
+      "trigger_pm25": 120.5,
+      "alert_days": 56,
+      "alerts_issued": 54,
+      "caught": 46,
+      "missed": 10,
+      "false_alarms": 8,
+      "recall": 0.8214,
+      "precision": 0.8519,
+      "f1": 0.8364
+    },
+    "model_at_plain_threshold": {
+      "trigger_pm25": 125.5,
+      "alert_days": 56,
+      "alerts_issued": 46,
+      "caught": 43,
+      "missed": 13,
+      "false_alarms": 3,
+      "recall": 0.7679,
+      "precision": 0.9348,
+      "f1": 0.8431
+    },
+    "persistence": {
+      "trigger_pm25": 125.5,
+      "alert_days": 56,
+      "alerts_issued": 55,
+      "caught": 43,
+      "missed": 13,
+      "false_alarms": 12,
+      "recall": 0.7679,
+      "precision": 0.7818,
+      "f1": 0.7748
+    },
+    "persistence_lowered_to_same_recall": {
+      "trigger_pm25": 121.0,
+      "alert_days": 56.0,
+      "alerts_issued": 61.0,
+      "caught": 46.0,
+      "missed": 10.0,
+      "false_alarms": 15.0,
+      "recall": 0.8214,
+      "precision": 0.7541,
+      "f1": 0.7863
+    }
+  },
+  "uncertainty": {
+    "nominal_coverage": 0.8,
+    "raw_quantile_coverage": 0.6536,
+    "raw_mean_width": 26.9951,
+    "conformal_margin_pm25": 7.8174,
+    "test_coverage": 0.8763,
+    "mean_width": 42.6298
+  },
+  "walk_forward": {
+    "2023/24 | Persistence (baseline)": {
+      "MAE": 15.033,
+      "skill": 0.0,
+      "days": 123
+    },
+    "2023/24 | Ridge regression": {
+      "MAE": 13.7553,
+      "skill": 0.085,
+      "days": 123
+    },
+    "2023/24 | Gradient boosting": {
+      "MAE": 13.1067,
+      "skill": 0.1281,
+      "days": 123
+    },
+    "2023/24 | Ensemble (ridge + boosting)": {
+      "MAE": 12.3323,
+      "skill": 0.1797,
+      "days": 123
+    },
+    "2023/24 | Random forest": {
+      "MAE": 11.9401,
+      "skill": 0.2057,
+      "days": 123
+    },
+    "2024/25 | Persistence (baseline)": {
+      "MAE": 23.2079,
+      "skill": 0.0,
+      "days": 123
+    },
+    "2024/25 | Ridge regression": {
+      "MAE": 18.8354,
+      "skill": 0.1884,
+      "days": 123
+    },
+    "2024/25 | Gradient boosting": {
+      "MAE": 18.0766,
+      "skill": 0.2211,
+      "days": 123
+    },
+    "2024/25 | Ensemble (ridge + boosting)": {
+      "MAE": 18.113,
+      "skill": 0.2195,
+      "days": 123
+    },
+    "2024/25 | Random forest": {
+      "MAE": 18.5804,
+      "skill": 0.1994,
+      "days": 123
+    },
+    "2025/26 | Persistence (baseline)": {
+      "MAE": 18.4287,
+      "skill": 0.0,
+      "days": 123
+    },
+    "2025/26 | Ridge regression": {
+      "MAE": 14.8469,
+      "skill": 0.1944,
+      "days": 123
+    },
+    "2025/26 | Gradient boosting": {
+      "MAE": 15.6717,
+      "skill": 0.1496,
+      "days": 123
+    },
+    "2025/26 | Ensemble (ridge + boosting)": {
+      "MAE": 14.8592,
+      "skill": 0.1937,
+      "days": 123
+    },
+    "2025/26 | Random forest": {
+      "MAE": 15.4975,
+      "skill": 0.1591,
+      "days": 123
+    },
+    "2026/27 | Persistence (baseline)": {
+      "MAE": 20.0636,
+      "skill": 0.0,
+      "days": 59
+    },
+    "2026/27 | Ridge regression": {
+      "MAE": 14.5432,
+      "skill": 0.2751,
+      "days": 59
+    },
+    "2026/27 | Gradient boosting": {
+      "MAE": 14.5968,
+      "skill": 0.2725,
+      "days": 59
+    },
+    "2026/27 | Ensemble (ridge + boosting)": {
+      "MAE": 14.3532,
+      "skill": 0.2846,
+      "days": 59
+    },
+    "2026/27 | Random forest": {
+      "MAE": 14.3437,
+      "skill": 0.2851,
+      "days": 59
+    }
+  },
+  "importance_top10": {
+    "pm25_evening": 14.7287,
+    "pm25_today": 2.2168,
+    "pm25_max_today": 1.9048,
+    "pm25_mean3": 0.2513,
+    "pm25_mean7": 0.2078,
+    "wind_u": 0.0673,
+    "carbon_monoxide": 0.0657,
+    "aerosol_optical_depth": 0.0459,
+    "pressure_kpa": 0.0448,
+    "dew_point_c": 0.0381
+  }
+}
