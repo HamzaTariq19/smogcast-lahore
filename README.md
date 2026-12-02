@@ -6,19 +6,16 @@ Every evening, SmogCast predicts tomorrow's average PM2.5 concentration. It conv
 US EPA Air Quality Index (AQI), gives an 80% "likely range", and issues a **smog alert** with plain-language
 health advice when tomorrow is expected to be *Very Unhealthy* or worse.
 
-> BSAI Fall 2026 · Artificial Intelligence semester project (Complex Computing Problem) ·
-> Faculty of Computing, Riphah International University, Islamabad
-
 ```
 ==============================================================
  SmogCast Lahore  -  forecast for Sunday 21 December 2025
 ==============================================================
  Predicted PM2.5 : 141.6 µg/m³   (likely 122.8 - 158.0)
- US AQI          : 217  ->  VERY UNHEALTHY
+ US AQI          : 217            ->  VERY UNHEALTHY
  Smog alert      : YES
- Advice          : SMOG ALERT: avoid outdoor activity. Schools should keep children ...
- Today's PM2.5   : 153.8 µg/m³   (issued 2025-12-20, Random forest)
- What happened   : 139.6 µg/m³, Very Unhealthy (error +2.0)
+ Advice          : SMOG ALERT:    Avoid outdoor activity. Schools should keep children ...
+ Today's PM2.5   : 153.8 µg/m³    (issued 2025-12-20, Random forest)
+ What happened   : 139.6 µg/m³,   Very Unhealthy (error +2.0)
 ==============================================================
 ```
 
@@ -90,10 +87,10 @@ cd smogcast-lahore
 python -m venv .venv && source .venv/bin/activate        # Windows PowerShell: .\.venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
 
-python -m smogcast.pipeline                  # full experiment, ~2-3 min: figures, metrics, model
-python -m smogcast.forecast                  # forecast from the latest data in data/raw
-python -m smogcast.forecast --date 2025-12-20  # forecast issued on a past evening (with the real outcome)
-pytest                                       # 34 tests
+python -m smogcast.pipeline                      # full experiment, ~2-3 min: figures, metrics, model
+python -m smogcast.forecast                      # forecast from the latest data in data/raw
+python -m smogcast.forecast --date 2025-12-20    # forecast issued on a past evening (with the real outcome)
+pytest                                           # 34 tests
 ```
 
 **In VS Code:** open the folder, then **Terminal → Run Task…** and pick a `SmogCast` task (run the full
@@ -110,7 +107,7 @@ Options: `python -m smogcast.pipeline --quick` skips hyperparameter tuning (abou
 ```
 ├── data/
 │   ├── raw/                     hourly CSVs from the three sources + provenance.json
-│   └── processed/               lahore_daily.csv (created by the pipeline)
+│   └── processed/               lahore_daily.csv 
 ├── src/smogcast/
 │   ├── config.py                location, sources, split dates, AQI breakpoints, alert rule
 │   ├── download.py              re-download the raw data (Open-Meteo, NASA POWER, Meteostat)
@@ -147,4 +144,6 @@ information. Weather data: NASA POWER project (NASA Langley Research Center). St
 
 ## Authors
 
-Hamza Tariq and Rashid Ul Islam · BSAI, Riphah International University · Course instructor: Anees Tariq
+Hamza Tariq and Rashid Ul Islam 
+BS-AI, Riphah International University 
+Course instructor: Mr. Anees Tariq
