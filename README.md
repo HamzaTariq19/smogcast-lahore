@@ -6,6 +6,8 @@ Every evening, SmogCast predicts tomorrow's average PM2.5 concentration. It conv
 US EPA Air Quality Index (AQI), gives an 80% "likely range", and issues a **smog alert** with plain-language
 health advice when tomorrow is expected to be *Very Unhealthy* or worse.
 
+**Project report:** [AI_Project_SmogCast_53392_56963_54384_52981.pdf](docs/AI_Project_SmogCast_53392_56963_54384_52981.pdf)
+
 ```
 ==============================================================
  SmogCast Lahore  -  forecast for Sunday 21 December 2025
@@ -122,7 +124,7 @@ Options: `python -m smogcast.pipeline --quick` skips hyperparameter tuning (abou
 ├── tests/                       34 pytest tests (AQI maths, cleaning, no-leakage, evaluation)
 ├── reports/                     metrics.json, result tables (CSV) and figures
 ├── models/                      trained model bundle (joblib)
-└── docs/                        requirements, dataset & design, technical documentation
+└── docs/                        project report (PDF), requirements, dataset & design, technical documentation
 ```
 
 ## Limitations
