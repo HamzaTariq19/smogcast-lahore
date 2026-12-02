@@ -96,6 +96,10 @@ python -m smogcast.forecast --date 2025-12-20  # forecast issued on a past eveni
 pytest                                       # 34 tests
 ```
 
+**In VS Code:** open the folder, then **Terminal → Run Task…** and pick a `SmogCast` task (run the full
+experiment, run the tests, or make a forecast). `Ctrl+Shift+B` runs the full experiment. The tasks use
+the `.venv` environment created above.
+
 Options: `python -m smogcast.pipeline --quick` skips hyperparameter tuning (about 1 minute).
 `python -m smogcast.forecast --json` gives machine-readable output.
 

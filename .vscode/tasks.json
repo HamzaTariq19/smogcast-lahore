@@ -1,0 +1,63 @@
+{
+    // One-click commands: Terminal > Run Task... > pick a "SmogCast" task.
+    // Uses the project's virtual environment (.venv); create it first with
+    // `python -m venv .venv` and `pip install -e ".[dev]"`.
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "SmogCast: 1. Run full experiment (pipeline)",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv/bin/python",
+            "windows": { "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe" },
+            "args": ["-m", "smogcast.pipeline"],
+            "group": { "kind": "build", "isDefault": true },
+            "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "SmogCast: 2. Run tests",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv/bin/python",
+            "windows": { "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe" },
+            "args": ["-m", "pytest", "-v"],
+            "group": { "kind": "test", "isDefault": true },
+            "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "SmogCast: 3. Forecast from latest data",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv/bin/python",
+            "windows": { "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe" },
+            "args": ["-m", "smogcast.forecast"],
+            "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "SmogCast: 4. Forecast for 21 Dec 2025 (demo)",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv/bin/python",
+            "windows": { "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe" },
+            "args": ["-m", "smogcast.forecast", "--date", "2025-12-20"],
+            "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "SmogCast: 5. Forecast for a date you choose",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv/bin/python",
+            "windows": { "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe" },
+            "args": ["-m", "smogcast.forecast", "--date", "${input:forecastDate}"],
+            "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "forecastDate",
+            "type": "promptString",
+            "description": "Day the forecast is issued on (YYYY-MM-DD, between 2022-08-17 and 2026-11-28)",
+            "default": "2025-11-14"
+        }
+    ]
+}
