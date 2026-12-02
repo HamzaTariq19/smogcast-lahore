@@ -35,7 +35,7 @@ class SeasonalClimatology(BaseEstimator, RegressorMixin):
         self.window = window
 
     def fit(self, X, y):
-        doy = (X.index + pd.Timedelta(days=1)).dayofyear
+        doy = (X.index + pd.Timedelta(days=1)).day_of_year
         means = pd.Series(np.asarray(y), index=doy).groupby(level=0).mean()
         full = means.reindex(range(1, 367)).interpolate(limit_direction="both")
         padded = pd.concat([full.iloc[-self.window:], full, full.iloc[:self.window]])
@@ -45,7 +45,7 @@ class SeasonalClimatology(BaseEstimator, RegressorMixin):
         return self
 
     def predict(self, X):
-        doy = (X.index + pd.Timedelta(days=1)).dayofyear
+        doy = (X.index + pd.Timedelta(days=1)).day_of_year
         return self.table_.reindex(doy).to_numpy()
 
 

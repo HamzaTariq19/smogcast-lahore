@@ -50,10 +50,10 @@ def build_features(daily: pd.DataFrame, with_tomorrow_weather: bool = False) -> 
     f["pressure_change"] = d["pressure_kpa"] - d["pressure_kpa"].shift(1)
     f["temp_change"] = d["temp_c"] - d["temp_c"].shift(1)
     # Day-of-year as a point on a circle, so 31 December sits next to 1 January.
-    doy = d.index.dayofyear
+    doy = d.index.day_of_year
     f["doy_sin"] = np.sin(2 * np.pi * doy / 365.25)
     f["doy_cos"] = np.cos(2 * np.pi * doy / 365.25)
-    f["is_weekend"] = (d.index.dayofweek >= 5).astype(int)   # Sat/Sun
+    f["is_weekend"] = (d.index.day_of_week >= 5).astype(int)   # Sat/Sun
 
     if with_tomorrow_weather:
         for c in FORECAST_WEATHER:
