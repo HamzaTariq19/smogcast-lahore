@@ -147,6 +147,6 @@ information. Weather data: NASA POWER project (NASA Langley Research Center). St
 - Hamza Tariq
 - Azam Khan (SAP 56963)
 - Rashid Ul Islam (SAP 54384)
-- Sammad
+- Sammad (SAP 52981)
 
 BS-AI, Riphah International University · Course instructor: Mr. Anees Tariq
