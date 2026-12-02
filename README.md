@@ -144,6 +144,7 @@ information. Weather data: NASA POWER project (NASA Langley Research Center). St
 
 ## Authors
 
-Hamza Tariq and Rashid Ul Islam 
-BS-AI, Riphah International University 
-Course instructor: Mr. Anees Tariq
+- Hamza Tariq
+- Rashid Ul Islam
+
+BS-AI, Riphah International University · Course instructor: Mr. Anees Tariq
