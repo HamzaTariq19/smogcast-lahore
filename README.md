@@ -145,6 +145,6 @@ Air-quality data: Open-Meteo.com (CC BY 4.0), generated using Copernicus Atmosph
 information. Weather data: NASA POWER project (NASA Langley Research Center). Station data: Meteostat
 (CC BY-NC 4.0). Please check each provider's current terms before reusing the data.
 
-## Author
+## Authors
 
-Hamza Tariq · BSAI, Riphah International University · Course instructor: Anees Tariq
+Hamza Tariq and Rashid Ul Islam · BSAI, Riphah International University · Course instructor: Anees Tariq
